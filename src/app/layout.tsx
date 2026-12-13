@@ -3,10 +3,10 @@ import "./globals.css";
 import "./portal/portal.css";
 
 export const metadata: Metadata = {
-  title: "مؤسسة ميثاق | MITHAQ FOUNDATION",
-  description: "الموقع الرسمي لمؤسسة ميثاق — المبادرات، الأخبار، وخدمات المنتسبين.",
+ title: "مؤسسة الميثاق | التابعة لتيار الحكمة الوطني",
+ description: "الموقع التعريفي لمؤسسة الميثاق التابعة لتيار الحكمة الوطني.",
+ applicationName: "Mithaq Foundation",
 };
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ar" dir="rtl"><body>{children}</body></html>;
+export default function RootLayout({children}:{children:React.ReactNode}) {
+ return <html lang="ar" dir="rtl"><body>{children}</body></html>;
 }
