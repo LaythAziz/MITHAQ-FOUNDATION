@@ -7,8 +7,6 @@ import {
   ShieldCheck,
   LockKeyhole,
   UserRound,
-  Smartphone,
-  Monitor,
   ShieldAlert,
 } from "lucide-react";
 
@@ -86,13 +84,6 @@ export default function PortalPage() {
           </div>
         </section>
 
-        <div className="portal-login-platforms">
-          <span><Smartphone size={15} /> الهواتف</span>
-          <i />
-          <span><Monitor size={15} /> الحواسيب</span>
-          <i />
-          <span>جميع المتصفحات الحديثة</span>
-        </div>
       </section>
 
       <footer className="portal-footer portal-login-footer">
