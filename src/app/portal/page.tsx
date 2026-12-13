@@ -17,11 +17,11 @@ export default function PortalPage() {
       <div className="portal-backdrop portal-backdrop-two" aria-hidden="true" />
 
       <header className="portal-header portal-login-header">
-        <Link href="/" className="portal-brand" aria-label="مؤسسة ميثاق - الصفحة الرئيسية">
+        <Link href="/" className="portal-brand" aria-label="مؤسسة الميثاق - الصفحة الرئيسية">
           <span className="portal-brand-mark"><Landmark size={25} strokeWidth={1.65} /></span>
           <span className="portal-brand-copy">
-            <b>مؤسسة ميثاق</b>
-            <small>MITHAQ FOUNDATION</small>
+            <b>مؤسسة الميثاق</b>
+            <small>MITHAQ FOUNDATION · NATIONAL WISDOM MOVEMENT</small>
           </span>
         </Link>
         <Link href="/" className="back-home"><ArrowRight size={16} /> <span>العودة للموقع الرسمي</span></Link>
@@ -29,9 +29,9 @@ export default function PortalPage() {
 
       <section className="portal-login-stage" aria-labelledby="login-title">
         <div className="portal-login-heading">
-          <span className="portal-eyebrow"><span /> بوابة المنتسبين</span>
+          <span className="portal-eyebrow"><span /> بوابة منتسبي مؤسسة الميثاق</span>
           <h1>مرحباً بك في <em>ميثاق</em></h1>
-          <p>مساحتك الخاصة لمتابعة ملفك وبياناتك ووثائقك وأنشطتك.</p>
+          <p>مساحتك الخاصة لمتابعة ملفك وبياناتك ووثائقك وأنشطتك ضمن مؤسسة الميثاق التابعة لتيار الحكمة الوطني.</p>
         </div>
 
         <section className="login-card portal-login-card" aria-label="تسجيل دخول المنتسب">
@@ -41,7 +41,7 @@ export default function PortalPage() {
           </div>
 
           <div className="portal-login-card-title">
-            <span className="section-kicker">MITHAQ FOUNDATION</span>
+            <span className="section-kicker">MITHAQ FOUNDATION · NATIONAL WISDOM MOVEMENT</span>
             <h2 id="login-title">تسجيل الدخول</h2>
             <p>أدخل بيانات الدخول التي زودتك بها إدارة المؤسسة.</p>
           </div>
@@ -87,7 +87,7 @@ export default function PortalPage() {
       </section>
 
       <footer className="portal-footer portal-login-footer">
-        <span>© {new Date().getFullYear()} MITHAQ FOUNDATION</span>
+        <span>© {new Date().getFullYear()} MITHAQ FOUNDATION · NATIONAL WISDOM MOVEMENT</span>
         <span>بوابة المنتسبين الرسمية</span>
         <Link href="/">الموقع الرسمي</Link>
       </footer>
