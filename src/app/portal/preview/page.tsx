@@ -1,9 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Bell, CalendarDays, Star, GraduationCap, Users, UserRound, FileText, Paperclip, ChevronLeft, ShieldCheck, QrCode, Clock3, Activity, Award, LogOut, Menu, X } from "lucide-react";
+import { Bell, CalendarDays, Star, GraduationCap, Users, UserRound, FileText, Paperclip, ChevronLeft, ShieldCheck, QrCode, Activity, LogOut, Menu, X } from "lucide-react";
 
-const sections=[["الملف الشخصي",UserRound],["معلومات السكن والاتصال",FileText],["التعليم والوظيفة",GraduationCap],["الوثائق الشخصية",Paperclip],["وثيقة القسم",Paperclip]];
 export default function PreviewPage(){
  const [active,setActive]=useState("نظرة عامة"); const [menu,setMenu]=useState(false);
  const tiles=[{label:"مجموع النقاط",value:"620",sub:"نقاط الأنشطة المعتمدة",icon:Star,tone:"gold"},{label:"النشاطات",value:"2",sub:"نشاطات مسجلة",icon:Activity,tone:"purple"},{label:"عدد الأيام",value:"70",sub:"من تاريخ الانتساب",icon:CalendarDays,tone:"green"},{label:"الدورات",value:"0",sub:"الدورات المكتملة",icon:GraduationCap,tone:"rose"},{label:"الرصد",value:"0",sub:"لا توجد ملاحظات",icon:Users,tone:"slate"},{label:"اكتمال الملف",value:"82%",sub:"بعض البيانات تحتاج تحديثاً",icon:UserRound,tone:"teal"}];
