@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
-import { Landmark, History, Scale, MessageCircle, Newspaper, Users, ExternalLink } from "lucide-react";
+import { History, Scale, Newspaper, Users, ExternalLink } from "lucide-react";
 
 export const metadata={title:"عن تيار الحكمة الوطني | مؤسسة الميثاق",description:"صفحة تعريفية محايدة بتيار الحكمة الوطني وأقسامه المنشورة ومصادره الرسمية."};
 const sections=[
