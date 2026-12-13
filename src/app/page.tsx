@@ -1,15 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ShieldCheck, Users, HeartHandshake, Landmark, Menu, X, ChevronLeft, LockKeyhole, FileCheck2, Globe2 } from "lucide-react";
 
 const links = [{label:"عن المؤسسة",href:"#about"},{label:"الرؤية والرسالة",href:"#vision"},{label:"المبادرات",href:"#initiatives"},{label:"الأخبار",href:"#news"},{label:"تواصل معنا",href:"#contact"}];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll(".hero-copy, .hero-art, .hero-index, .trust-strip, .section, .vision, .portal-banner, footer, .cards article");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) { targets.forEach((el) => el.classList.add("is-visible")); return; }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
   return <main>
     <header className="topbar"><a className="brand" href="#"><span className="brand-mark"><Landmark size={25}/></span><span><b>مؤسسة ميثاق</b><small>MITHAQ FOUNDATION</small></span></a>
-      <nav className={menuOpen ? "nav open" : "nav"}>{links.map(l=><a key={l.href} href={l.href} onClick={()=>setMenuOpen(false)}>{l.label}</a>)}</nav>
+      <nav className={menuOpen ? "nav open" : "nav"} aria-label="القائمة الرئيسية">
+        <details className="nav-dropdown"><summary>المؤسسة <span className="dropdown-chevron">⌄</span></summary><div className="dropdown-panel">{links.slice(0,3).map(l=><a key={l.href} href={l.href} onClick={()=>setMenuOpen(false)}>{l.label}</a>)}</div></details>
+        <a href="#initiatives" onClick={()=>setMenuOpen(false)}>مجالات العمل</a>
+        <a href="#contact" onClick={()=>setMenuOpen(false)}>تواصل معنا</a>
+      </nav>
       <a className="portal-link" href="/portal"><LockKeyhole size={16}/> بوابة المنتسبين <ArrowLeft size={16}/></a>
       <button className="menu-toggle" aria-label="القائمة" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button>
     </header>
