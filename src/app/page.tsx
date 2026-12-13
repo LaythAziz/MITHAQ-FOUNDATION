@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
-import { ArrowLeft, ArrowUpLeft, Landmark, ShieldCheck, Users, BookOpen, CalendarDays, Smartphone, Newspaper, ExternalLink, History, Scale, Network, HelpCircle } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft, Landmark, ShieldCheck, Users, BookOpen, CalendarDays, Smartphone, ExternalLink, History, Scale, Network, HelpCircle } from "lucide-react";
 
 export const metadata={title:"مؤسسة الميثاق | التابعة لتيار الحكمة الوطني",description:"الموقع التعريفي لمؤسسة الميثاق التابعة لتيار الحكمة الوطني، وبرامجها وخدماتها ومصادرها الرسمية."};
 const pillars=[
