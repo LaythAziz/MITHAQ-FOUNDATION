@@ -4,7 +4,6 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "مؤسسة ميثاق | MITHAQ FOUNDATION",
   description: "الموقع الرسمي لمؤسسة ميثاق — المبادرات، الأخبار، وخدمات المنتسبين.",
-  metadataBase: new URL("https://mithaq-foundation.example")
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
