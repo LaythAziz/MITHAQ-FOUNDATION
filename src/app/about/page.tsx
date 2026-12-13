@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
-import { Landmark, Eye, Compass, ShieldCheck, Users, FileText, ArrowLeft, LockKeyhole } from "lucide-react";
+import { Landmark, Eye, Compass, ShieldCheck, Users, ArrowLeft, LockKeyhole } from "lucide-react";
 
 export const metadata={title:"من نحن | مؤسسة الميثاق",description:"تعرف على مؤسسة الميثاق التابعة لتيار الحكمة الوطني، وطبيعة الموقع وخدماته."};
 const blocks=[
