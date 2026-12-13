@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   ArrowLeft, ArrowUpLeft, ChevronDown, ShieldCheck, Users, HeartHandshake,
-  Landmark, Menu, X, ChevronLeft, LockKeyhole, FileCheck2, Globe2,
-  Target, Sparkles, Handshake, Building2
+  Landmark, Menu, X, ChevronLeft, LockKeyhole, FileCheck2, Globe2
 } from "lucide-react";
 
 const menuGroups = [
