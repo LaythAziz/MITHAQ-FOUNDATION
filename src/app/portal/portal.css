@@ -95,3 +95,221 @@
 }
 @media(max-width:360px){.member-content{padding-inline:11px}.member-stats{grid-template-columns:1fr}.member-stats article{padding:13px}.document-grid{grid-template-columns:1fr}.member-heading h1{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.member-stats article,.member-sidebar>button,.document-grid>div{transition:none!important;transform:none!important}}
+
+
+/* Portal login rebuild — centered, unclipped RTL layout */
+.portal-login-page{
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  overflow-x:hidden;
+  overflow-y:auto;
+  padding-inline:clamp(16px,5vw,72px);
+}
+.portal-login-header{
+  width:min(1120px,100%);
+  margin-inline:auto;
+  flex:0 0 auto;
+  min-width:0;
+}
+.portal-login-stage{
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  padding:clamp(28px,5vh,58px) 0 34px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  flex:1 0 auto;
+  min-width:0;
+}
+.portal-login-heading{
+  text-align:center;
+  margin:0 auto 25px;
+  width:100%;
+}
+.portal-login-heading .portal-eyebrow{justify-content:center}
+.portal-login-heading h1{
+  font-size:clamp(27px,5vw,38px);
+  line-height:1.5;
+  letter-spacing:0;
+  margin:13px 0 5px;
+  overflow-wrap:anywhere;
+}
+.portal-login-heading h1 em{color:var(--portal-gold);font-style:normal}
+.portal-login-heading>p{
+  margin:0 auto;
+  max-width:390px;
+  color:#aeb9c7;
+  font-size:13px;
+  line-height:2;
+  overflow-wrap:anywhere;
+}
+.portal-login-card{
+  width:100%;
+  min-width:0;
+  padding:clamp(22px,5vw,34px);
+  border-radius:24px;
+  overflow:visible;
+}
+.portal-login-emblem{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  width:76px;
+  height:76px;
+  margin:0 auto 20px;
+}
+.portal-login-emblem span{
+  width:66px;
+  height:66px;
+  display:grid;
+  place-items:center;
+  color:#e8cc98;
+  border:1px solid rgba(227,197,139,.65);
+  border-radius:21px;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.025));
+  box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.2);
+}
+.portal-login-emblem i{
+  position:absolute;
+  width:8px;
+  height:8px;
+  bottom:1px;
+  border-radius:50%;
+  background:#e3c58b;
+  box-shadow:0 0 16px rgba(227,197,139,.8);
+}
+.portal-login-card-title{text-align:center}
+.portal-login-card-title .section-kicker{font-size:9px;letter-spacing:2.3px}
+.portal-login-card-title h2{
+  margin:9px 0 5px;
+  color:#fff;
+  font-size:25px;
+  line-height:1.5;
+}
+.portal-login-card-title>p{
+  margin:0;
+  color:#aab5c3;
+  font-size:11px;
+  line-height:2;
+  overflow-wrap:anywhere;
+}
+.portal-login-card .auth-unavailable{
+  margin-top:22px;
+  padding:13px;
+  border-radius:14px;
+  min-width:0;
+}
+.portal-login-card .auth-unavailable>div{min-width:0;flex:1}
+.portal-login-card .auth-unavailable b{display:block;line-height:1.8}
+.portal-login-card .auth-unavailable p{
+  font-size:10px;
+  line-height:1.95;
+  overflow-wrap:anywhere;
+}
+.portal-login-form{gap:9px;margin-top:20px}
+.portal-login-form label{margin-top:3px;font-size:11px}
+.portal-login-input{
+  width:100%;
+  height:52px;
+  min-width:0;
+  border-radius:12px;
+  padding-inline:14px;
+  gap:10px;
+}
+.portal-login-input input{
+  min-width:0;
+  width:100%;
+  font-size:13px;
+  text-align:right;
+}
+.portal-login-input input::placeholder{font-size:11px;color:#8794a4}
+.portal-login-form .portal-submit{
+  width:100%;
+  height:52px;
+  margin-top:9px;
+  border-radius:12px;
+  justify-content:center;
+}
+.portal-login-help{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap:8px;
+  margin-top:18px;
+  color:#9db4a4;
+  font-size:10px;
+  line-height:1.9;
+  text-align:center;
+}
+.portal-login-help svg{flex:0 0 16px;margin-top:2px}
+.portal-login-preview{
+  margin-top:19px;
+  padding-top:17px;
+  justify-items:center;
+  text-align:center;
+}
+.portal-login-preview a{justify-content:center}
+.portal-login-platforms{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:24px;
+  color:#8391a2;
+  font-size:10px;
+}
+.portal-login-platforms span{display:inline-flex;align-items:center;gap:6px}
+.portal-login-platforms i{width:3px;height:3px;border-radius:50%;background:#b99a65}
+.portal-login-footer{
+  width:min(1120px,100%);
+  margin-inline:auto;
+  flex:0 0 auto;
+}
+.portal-login-page .portal-brand{min-width:0}
+.portal-brand-copy{min-width:0}
+.portal-login-page a:focus-visible,
+.portal-login-page button:focus-visible,
+.portal-login-page input:focus-visible{
+  outline:2px solid #e3c58b;
+  outline-offset:4px;
+}
+@media(max-width:600px){
+  .portal-login-page{padding-inline:16px}
+  .portal-login-header{height:68px}
+  .portal-login-stage{max-width:440px;padding-top:30px;padding-bottom:26px}
+  .portal-login-heading{margin-bottom:20px}
+  .portal-login-heading h1{font-size:29px}
+  .portal-login-heading>p{font-size:11px}
+  .portal-login-card{padding:23px 19px;border-radius:20px}
+  .portal-login-emblem{width:66px;height:66px;margin-bottom:16px}
+  .portal-login-emblem span{width:58px;height:58px;border-radius:18px}
+  .portal-login-card-title h2{font-size:22px}
+  .portal-login-platforms{gap:9px;font-size:9px;margin-top:19px}
+  .portal-login-footer{justify-content:center;text-align:center}
+  .portal-login-footer span:nth-child(2){display:none}
+}
+@media(max-width:360px){
+  .portal-login-page{padding-inline:12px}
+  .portal-login-header{height:62px}
+  .portal-brand{gap:8px}
+  .portal-brand-mark{width:36px;height:36px}
+  .portal-brand b{font-size:12px}
+  .portal-brand small{font-size:7px;letter-spacing:1.3px}
+  .back-home{font-size:9px;gap:5px}
+  .portal-login-stage{padding-top:24px}
+  .portal-login-heading h1{font-size:26px}
+  .portal-login-card{padding:19px 15px}
+  .portal-login-platforms{gap:7px;font-size:8px}
+}
+@media(min-width:900px) and (min-height:850px){
+  .portal-login-stage{padding-block:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portal-login-stage,.portal-login-card,.portal-login-emblem{animation:none!important;transition:none!important}
+}
