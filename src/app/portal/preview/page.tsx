@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Bell, CalendarDays, Star, GraduationCap, Users, UserRound, FileText, Paperclip, ChevronLeft, ShieldCheck, QrCode, Activity, LogOut, Menu, X } from "lucide-react";
+import { Bell, CalendarDays, Star, GraduationCap, Users, UserRound, Paperclip, ChevronLeft, ShieldCheck, QrCode, Activity, LogOut, Menu, X } from "lucide-react";
 
 export default function PreviewPage(){
  const [active,setActive]=useState("نظرة عامة"); const [menu,setMenu]=useState(false);
