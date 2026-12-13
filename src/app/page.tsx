@@ -1,59 +1,155 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, ShieldCheck, Users, HeartHandshake, Landmark, Menu, X, ChevronLeft, LockKeyhole, FileCheck2, Globe2 } from "lucide-react";
+import {
+  ArrowLeft, ArrowUpLeft, ChevronDown, ShieldCheck, Users, HeartHandshake,
+  Landmark, Menu, X, ChevronLeft, LockKeyhole, FileCheck2, Globe2,
+  Target, Sparkles, Handshake, Building2
+} from "lucide-react";
 
-const links = [{label:"عن المؤسسة",href:"#about"},{label:"الرؤية والرسالة",href:"#vision"},{label:"المبادرات",href:"#initiatives"},{label:"الأخبار",href:"#news"},{label:"تواصل معنا",href:"#contact"}];
+const menuGroups = [
+  { title: "المؤسسة", items: [{ label: "من نحن", href: "#about" }, { label: "الرؤية والرسالة", href: "#vision" }] },
+  { title: "مجالات العمل", items: [{ label: "المبادرات المجتمعية", href: "#initiatives" }, { label: "تمكين الطاقات", href: "#initiatives" }, { label: "العمل المؤسسي", href: "#initiatives" }] },
+];
+
+const initiatives = [
+  { number: "01", title: "المبادرات المجتمعية", description: "دعم الأفكار والمبادرات التي تستجيب لاحتياجات المجتمع وتترك أثراً إيجابياً.", icon: HeartHandshake },
+  { number: "02", title: "تمكين الطاقات", description: "جمع الجهود وتطوير القدرات وفتح مساحات للمشاركة والعمل الجماعي.", icon: Users },
+  { number: "03", title: "العمل المؤسسي", description: "ترسيخ التنظيم والوضوح والمتابعة المسؤولة في مختلف أعمال المؤسسة.", icon: FileCheck2 },
+];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState<string | null>(null);
 
   useEffect(() => {
-    const targets = document.querySelectorAll(".hero-copy, .hero-art, .hero-index, .trust-strip, .section, .vision, .portal-banner, footer, .cards article");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) { targets.forEach((el) => el.classList.add("is-visible")); return; }
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !("IntersectionObserver" in window)) {
+      nodes.forEach((node) => node.classList.add("is-visible"));
+      return;
+    }
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
-    targets.forEach((el) => observer.observe(el));
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, []);
-  return <main>
-    <header className="topbar"><a className="brand" href="#"><span className="brand-mark"><Landmark size={25}/></span><span><b>مؤسسة ميثاق</b><small>MITHAQ FOUNDATION</small></span></a>
-      <nav className={menuOpen ? "nav open" : "nav"} aria-label="القائمة الرئيسية">
-        <details className="nav-dropdown"><summary>المؤسسة <span className="dropdown-chevron">⌄</span></summary><div className="dropdown-panel">{links.slice(0,3).map(l=><a key={l.href} href={l.href} onClick={()=>setMenuOpen(false)}>{l.label}</a>)}</div></details>
-        <a href="#initiatives" onClick={()=>setMenuOpen(false)}>مجالات العمل</a>
-        <a href="#contact" onClick={()=>setMenuOpen(false)}>تواصل معنا</a>
-      </nav>
-      <a className="portal-link" href="/portal"><LockKeyhole size={16}/> بوابة المنتسبين <ArrowLeft size={16}/></a>
-      <button className="menu-toggle" aria-label="القائمة" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button>
-    </header>
 
-    <section className="hero">
-      <div className="hero-glow"/>
-      <div className="hero-copy">
-        <div className="eyebrow"><span/> مؤسسة ميثاق — العراق</div>
-        <h1>نعمل من أجل<br/><em>مجتمعٍ أقوى</em></h1>
-        <p>مؤسسة تجمع الطاقات وتدعم المبادرات، وتعمل بروح المسؤولية والشراكة لخدمة المجتمع وصناعة أثر مستدام.</p>
-        <div className="hero-actions"><a className="btn-primary" href="#about">اكتشف المؤسسة <ArrowLeft size={18}/></a><a className="btn-quiet" href="/portal">دخول المنتسبين <ChevronLeft size={17}/></a></div>
-        <div className="hero-note"><ShieldCheck size={17}/> بوابة داخلية محمية للمنتسبين والإدارة</div>
-      </div>
-      <div className="hero-art" aria-label="رمز بصري لمؤسسة ميثاق"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="seal"><Landmark size={66} strokeWidth={1.15}/><span>مِيثَاق</span><small>FOUNDATION</small></div><div className="float-card card-a"><Users size={18}/><span>طاقات تصنع الفرق</span></div><div className="float-card card-b"><HeartHandshake size={18}/><span>أثر يمتد للمجتمع</span></div></div>
-      <div className="hero-index">01 <span/> 04</div>
-    </section>
+  const closeMenus = () => { setMenuOpen(false); setDropdownOpen(null); };
 
-    <section className="trust-strip"><div><b>رؤية واضحة</b><span>أهداف تصنع مستقبلاً أفضل</span></div><div><b>عمل مؤسسي</b><span>تنظيم ومسؤولية وشفافية</span></div><div><b>شراكة مجتمعية</b><span>التعاون أساس الإنجاز</span></div></section>
+  return (
+    <main className="mithaq-home" dir="rtl">
+      <header className="mh-header">
+        <a className="mh-brand" href="#" aria-label="مؤسسة ميثاق - الرئيسية">
+          <span className="mh-brand-mark"><Landmark size={25} strokeWidth={1.6} /></span>
+          <span className="mh-brand-text"><b>مؤسسة ميثاق</b><small>MITHAQ FOUNDATION</small></span>
+        </a>
 
-    <section className="section about" id="about"><div className="section-kicker">من نحن</div><div className="section-grid"><h2>ميثاق يجمعنا<br/><em>والعمل يوحّدنا.</em></h2><div><p>مساحة مؤسسية للعمل المشترك، وتطوير المبادرات، وتمكين الأفراد من المساهمة في خدمة المجتمع.</p><p className="muted">سيتم تحديث هذا القسم بمعلومات المؤسسة المعتمدة ورسالتها الرسمية بعد تزويدنا بالنصوص والبيانات.</p></div></div></section>
+        <nav className={menuOpen ? "mh-nav is-open" : "mh-nav"} aria-label="القائمة الرئيسية">
+          {menuGroups.map((group) => (
+            <div className="mh-nav-group" key={group.title}>
+              <button type="button" className={dropdownOpen === group.title ? "mh-nav-trigger active" : "mh-nav-trigger"} onClick={() => setDropdownOpen(dropdownOpen === group.title ? null : group.title)} aria-expanded={dropdownOpen === group.title}>
+                {group.title}<ChevronDown size={14} className={dropdownOpen === group.title ? "rotated" : ""} />
+              </button>
+              {dropdownOpen === group.title && (
+                <div className="mh-dropdown">
+                  {group.items.map((item) => <a key={item.label} href={item.href} onClick={closeMenus}>{item.label}<ArrowUpLeft size={14} /></a>)}
+                </div>
+              )}
+            </div>
+          ))}
+          <a href="#contact" onClick={closeMenus}>تواصل معنا</a>
+        </nav>
 
-    <section className="vision" id="vision"><div className="vision-icon"><Globe2 size={27}/></div><div><div className="section-kicker">رؤيتنا ورسالتنا</div><h2>نحو عملٍ مؤسسي<br/>يصنع فرقاً حقيقياً.</h2></div><p>نؤمن بأن التنظيم، والعمل الجماعي، والمسؤولية المجتمعية تشكّل أساس المبادرات الناجحة والأثر المستدام.</p></section>
+        <a className="mh-login-link" href="/portal"><LockKeyhole size={16} /> بوابة المنتسبين <ArrowLeft size={16} /></a>
+        <button className="mh-menu-button" type="button" aria-label={menuOpen ? "إغلاق القائمة" : "فتح القائمة"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+      </header>
 
-    <section className="section" id="initiatives"><div className="section-kicker">مساحات العمل</div><div className="section-heading"><h2>من الفكرة إلى <em>الأثر</em></h2><p>مجالات قابلة للتحديث من لوحة الإدارة.</p></div><div className="cards"><article><span>01</span><HeartHandshake/><h3>المبادرات المجتمعية</h3><p>برامج وأنشطة تخدم المجتمع وتدعم المشاركة الفاعلة.</p></article><article><span>02</span><Users/><h3>تمكين الطاقات</h3><p>تنظيم الجهود وتطوير قدرات المنتسبين والمتطوعين.</p></article><article><span>03</span><FileCheck2/><h3>العمل المؤسسي</h3><p>إجراءات واضحة وبيانات منظمة ومتابعة مسؤولة.</p></article></div></section>
+      <section className="mh-hero">
+        <div className="mh-hero-glow" aria-hidden="true" />
+        <div className="mh-hero-content" data-reveal>
+          <span className="mh-eyebrow"><i /> مؤسسة ميثاق · العراق</span>
+          <h1>معاً نصنع<br /><em>أثراً يستمر.</em></h1>
+          <p>مؤسسة تجمع الطاقات وتدعم المبادرات، وتعمل بروح المسؤولية والشراكة لخدمة المجتمع وصناعة أثر مستدام.</p>
+          <div className="mh-hero-actions">
+            <a className="mh-button-primary" href="#about">اكتشف المؤسسة <ArrowLeft size={17} /></a>
+            <a className="mh-text-link" href="/portal">مساحة المنتسبين <ChevronLeft size={17} /></a>
+          </div>
+          <div className="mh-trust-note"><ShieldCheck size={17} /> عمل مؤسسي قائم على الثقة والمسؤولية</div>
+        </div>
 
-    <section className="portal-banner"><div><div className="section-kicker">مساحة المنتسبين</div><h2>ملفك المؤسسي،<br/><em>في مكان واحد.</em></h2><p>تابع بياناتك، أكمل ملفك، وارفع مستنداتك بأمان لمراجعتها من الإدارة.</p><a className="btn-primary" href="/portal">الدخول إلى البوابة <ArrowLeft size={18}/></a></div><div className="banner-shield"><ShieldCheck size={116} strokeWidth={1}/><span>PRIVATE<br/>MEMBERS AREA</span></div></section>
+        <div className="mh-hero-visual" data-reveal aria-label="شعار مؤسسة ميثاق">
+          <div className="mh-orbit mh-orbit-a" /><div className="mh-orbit mh-orbit-b" />
+          <div className="mh-seal">
+            <span className="mh-seal-icon"><Landmark size={58} strokeWidth={1.25} /></span>
+            <b>مِيثَاق</b><small>MITHAQ FOUNDATION</small>
+          </div>
+          <div className="mh-float mh-float-top"><Users size={17} /><span>طاقات تتكاتف</span></div>
+          <div className="mh-float mh-float-bottom"><HeartHandshake size={17} /><span>أثر يخدم المجتمع</span></div>
+        </div>
+        <div className="mh-hero-index">01 <i /> 03</div>
+      </section>
 
-    <footer id="contact"><a className="brand" href="#"><span className="brand-mark"><Landmark size={23}/></span><span><b>مؤسسة ميثاق</b><small>MITHAQ FOUNDATION</small></span></a><p>موقع المؤسسة الرسمي — العراق</p><span>© {new Date().getFullYear()} MITHAQ FOUNDATION</span></footer>
-  </main>;
+      <section className="mh-pillars" data-reveal aria-label="قيم المؤسسة">
+        <article><span>01</span><div><b>رؤية واضحة</b><small>أهداف تصنع مستقبلاً أفضل</small></div></article>
+        <article><span>02</span><div><b>عمل مؤسسي</b><small>تنظيم ومسؤولية وشفافية</small></div></article>
+        <article><span>03</span><div><b>شراكة مجتمعية</b><small>التعاون أساس الإنجاز</small></div></article>
+      </section>
+
+      <section className="mh-section mh-about" id="about" data-reveal>
+        <div className="mh-section-label"><i /> من نحن</div>
+        <div className="mh-about-grid">
+          <h2>ميثاق يجمعنا،<br /><em>والعمل يوحّدنا.</em></h2>
+          <div className="mh-about-copy">
+            <p>مساحة مؤسسية للعمل المشترك، وتطوير المبادرات، وتمكين الأفراد من المساهمة في خدمة المجتمع.</p>
+            <p className="mh-secondary-copy">نؤمن بأن الأثر الحقيقي يبدأ من رؤية واضحة، وجهود منظمة، وشراكة تضع الإنسان والمجتمع في مقدمة الأولويات.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mh-vision" id="vision" data-reveal>
+        <div className="mh-vision-icon"><Globe2 size={29} /></div>
+        <div className="mh-vision-heading"><span className="mh-section-label"><i /> رؤيتنا ورسالتنا</span><h2>نحو عملٍ مؤسسي<br />يصنع فرقاً حقيقياً.</h2></div>
+        <p>نسعى إلى بناء بيئة تجمع المبادرة بالمسؤولية، وتحوّل الأفكار إلى أعمال منظمة ذات أثر إيجابي ومستدام.</p>
+      </section>
+
+      <section className="mh-section mh-work" id="initiatives" data-reveal>
+        <div className="mh-section-label"><i /> مجالات العمل</div>
+        <div className="mh-work-heading"><h2>من الفكرة إلى <em>الأثر</em></h2><p>مسارات نعمل من خلالها على خدمة المجتمع.</p></div>
+        <div className="mh-cards">
+          {initiatives.map((item) => {
+            const Icon = item.icon;
+            return <article className="mh-card" key={item.number}>
+              <span className="mh-card-number">{item.number}</span>
+              <span className="mh-card-icon"><Icon size={25} /></span>
+              <h3>{item.title}</h3><p>{item.description}</p>
+              <span className="mh-card-line" />
+            </article>;
+          })}
+        </div>
+      </section>
+
+      <section className="mh-portal-cta" data-reveal>
+        <div className="mh-cta-copy">
+          <span className="mh-section-label"><i /> مساحة المنتسبين</span>
+          <h2>ملفك المؤسسي،<br /><em>في مكان واحد.</em></h2>
+          <p>تابع بياناتك، أكمل ملفك، وارفع مستنداتك لمراجعتها من إدارة المؤسسة ضمن بوابة مخصصة للمنتسبين.</p>
+          <a className="mh-button-primary" href="/portal">الدخول إلى البوابة <ArrowLeft size={17} /></a>
+        </div>
+        <div className="mh-cta-emblem" aria-hidden="true"><ShieldCheck size={78} strokeWidth={1.1} /><span>MITHAQ<br />MEMBERS AREA</span></div>
+      </section>
+
+      <footer className="mh-footer" id="contact">
+        <a className="mh-brand" href="#"><span className="mh-brand-mark"><Landmark size={23} /></span><span className="mh-brand-text"><b>مؤسسة ميثاق</b><small>MITHAQ FOUNDATION</small></span></a>
+        <p>الموقع الرسمي لمؤسسة ميثاق — العراق</p>
+        <span>© {new Date().getFullYear()} MITHAQ FOUNDATION</span>
+      </footer>
+    </main>
+  );
 }
