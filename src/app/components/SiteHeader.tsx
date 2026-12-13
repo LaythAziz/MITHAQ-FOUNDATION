@@ -3,7 +3,7 @@ import { Landmark, ChevronDown, ArrowUpLeft, Menu } from "lucide-react";
 
 const groups = [
  {label:"المؤسسة",links:[{label:"من نحن",href:"/about"},{label:"البرامج والأنشطة",href:"/programs"},{label:"بوابة المنتسبين",href:"/portal"},{label:"دليل البوابة",href:"/portal-guide"}]},
- {label:"تيار الحكمة الوطني",links:[{label:"نبذة عن التيار",href:"/movement"},{label:"الخلفية التاريخية",href:"/history"},{label:"المواقف والرؤى المنشورة",href:"/principles"},{label:"الأقسام المنشورة",href:"/structure"}]}
+ {label:"تيار الحكمة الوطني",links:[{label:"نبذة عن التيار",href:"/movement"},{label:"رئاسة التيار",href:"/leadership"},{label:"الخلفية التاريخية",href:"/history"},{label:"المواقف والرؤى المنشورة",href:"/principles"},{label:"الأقسام المنشورة",href:"/structure"}]}
 ];
 const links=[{label:"هويتي",href:"/hawiyati"},{label:"الأخبار",href:"/news"},{label:"الأسئلة الشائعة",href:"/faq"},{label:"تواصل معنا",href:"/contact"}];
 export default function SiteHeader(){return <header className="site-header" dir="rtl">
